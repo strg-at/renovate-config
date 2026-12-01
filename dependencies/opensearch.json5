@@ -26,7 +26,7 @@
         "opensearch",
         "opensearch-project/opensearch-prometheus-exporter",
       ],
-      matchUpdateTypes: ["major", "minor"],
+      matchUpdateTypes: ["major", "minor", "patch"],
       automerge: false,
     },
     {
