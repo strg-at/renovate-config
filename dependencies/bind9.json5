@@ -12,7 +12,6 @@
       separateMinorPatch: true,
     },
     {
-      // patch + digest on the current stable branch -> automatic
       description: "bind9: automerge patch + digest on the current stable branch",
       matchDatasources: ["docker"],
       matchDepNames: ["internetsystemsconsortium/bind9"],
