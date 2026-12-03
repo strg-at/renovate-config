@@ -3,8 +3,8 @@
   description: "dependencies: bind9",
   packageRules: [
     {
-      // see https://endoflife.date/bind-9
-      description: "bind9: stable (even minor) only, split patch from branch adoption",
+      // stable versions have an even minor number: https://endoflife.date/bind-9
+      description: "bind9: stable versions only, separate minor and patch",
       matchDatasources: ["docker"],
       matchDepNames: ["internetsystemsconsortium/bind9"],
       allowedVersions: "/^\\d+\\.\\d*[02468](?:\\.\\d+)?$/",
@@ -12,7 +12,7 @@
       separateMinorPatch: true,
     },
     {
-      description: "bind9: automerge patch + digest on the current stable branch",
+      description: "bind9: automerge patch and digest",
       matchDatasources: ["docker"],
       matchDepNames: ["internetsystemsconsortium/bind9"],
       matchUpdateTypes: ["patch", "digest"],
@@ -22,21 +22,15 @@
       automergeSchedule: ["* 7-9 * * 1-4"],
     },
     {
-      // branch adoption (minor, 9.18 -> 9.20) and any major -> reviewed PR.
-      // Explicit false is required: the shared docker/automerge.json5 rule
-      // would otherwise automerge minor. Overrides only work because this
-      // preset is extended AFTER base in the consuming repo.
-      description: "bind9: branch adoption + major require a reviewed PR",
+      // docker/automerge.json5 automerges minor. Extend this preset after base.json5.
+      description: "bind9: no automerge for minor and major",
       matchDatasources: ["docker"],
       matchDepNames: ["internetsystemsconsortium/bind9"],
       matchUpdateTypes: ["minor", "major"],
       automerge: false,
     },
     {
-      // These images ship together on the bind9 pod. separateMajorMinor is false
-      // org-wide in base.json5 — re-enable it here so major can be held back
-      // while minor/patch flow through.
-      description: "bind9: split major",
+      description: "openvpn and bind-exporter: separate major",
       matchDatasources: ["docker"],
       matchDepNames: [
         "ghcr.io/strg-at/containers/openvpn",
@@ -45,7 +39,7 @@
       separateMajorMinor: true,
     },
     {
-      description: "bind9: automerge non major versions",
+      description: "openvpn and bind-exporter: automerge non-major",
       matchDatasources: ["docker"],
       matchDepNames: [
         "ghcr.io/strg-at/containers/openvpn",
@@ -58,7 +52,7 @@
       automergeSchedule: ["* 7-9 * * 1-4"],
     },
     {
-      description: "bind9: major versions require a reviewed PR",
+      description: "openvpn and bind-exporter: no automerge for major",
       matchDatasources: ["docker"],
       matchDepNames: [
         "ghcr.io/strg-at/containers/openvpn",
