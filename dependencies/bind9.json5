@@ -12,13 +12,14 @@
       separateMinorPatch: true,
     },
     {
-      // patch + digest on the current stable branch -> automatic, in the morning window
+      // patch + digest on the current stable branch -> automatic
       description: "bind9: automerge patch + digest on the current stable branch",
       matchDatasources: ["docker"],
       matchDepNames: ["internetsystemsconsortium/bind9"],
       matchUpdateTypes: ["patch", "digest"],
       automerge: true,
       automergeType: "pr",
+      // automerge from 07:00 to 09:59, Monday to Thursday (Europe/Vienna)
       automergeSchedule: ["* 7-9 * * 1-4"],
     },
     {
@@ -54,7 +55,7 @@
       matchUpdateTypes: ["minor", "patch", "digest"],
       automerge: true,
       automergeType: "pr",
-      // only automerge in the morning window (07:00–09:59, Monday to Thursday)
+      // automerge from 07:00 to 09:59, Monday to Thursday (Europe/Vienna)
       automergeSchedule: ["* 7-9 * * 1-4"],
     },
     {

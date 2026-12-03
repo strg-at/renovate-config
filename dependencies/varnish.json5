@@ -16,7 +16,7 @@
       ],
       automerge: true,
       automergeType: "pr",
-      // automerge between 07:00 and 09:59, Monday to Thursday
+      // automerge from 07:00 to 09:59, Monday to Thursday (Europe/Vienna)
       automergeSchedule: ["* 7-9 * * 1-4"],
     },
     {
