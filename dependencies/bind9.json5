@@ -10,18 +10,18 @@
       allowedVersions: "/^\\d+\\.\\d*[02468](?:\\.\\d+)?$/",
       separateMajorMinor: true,
       separateMinorPatch: true,
-      // bounds PR creation for ALL bind9 update types to the weeknight window
-      schedule: ["* 0-5 * * 1-4"],
+      // limits PR creation for all bind9 update types to the morning window
+      schedule: ["* 7-9 * * 1-4"],
     },
     {
-      // patch + digest on the current stable branch -> automatic, overnight
+      // patch + digest on the current stable branch -> automatic, in the morning window
       description: "bind9: automerge patch + digest on the current stable branch",
       matchDatasources: ["docker"],
       matchDepNames: ["internetsystemsconsortium/bind9"],
       matchUpdateTypes: ["patch", "digest"],
       automerge: true,
       automergeType: "pr",
-      automergeSchedule: ["* 0-5 * * 1-4"],
+      automergeSchedule: ["* 7-9 * * 1-4"],
     },
     {
       // branch adoption (minor, 9.18 -> 9.20) and any major -> reviewed PR.
@@ -35,19 +35,19 @@
       automerge: false,
     },
     {
-      // These images ship together on the bind9 pod, so gate ALL
-      // their update activity to weeknights. separateMajorMinor is false
+      // These images ship together on the bind9 pod, so limit all
+      // their update activity to the morning window. separateMajorMinor is false
       // org-wide in base.json5 — re-enable it here so major can be held back
       // while minor/patch flow through.
-      description: "bind9: schedule updates to weeknights + split major",
+      description: "bind9: schedule updates to the morning window + split major",
       matchDatasources: ["docker"],
       matchDepNames: [
         "ghcr.io/strg-at/containers/openvpn",
         "prometheuscommunity/bind-exporter",
       ],
       separateMajorMinor: true,
-      // overnight, hours 0–5 (00:00–06:00), Monday to Thursday — Europe/Vienna
-      schedule: ["* 0-5 * * 1-4"],
+      // hours 7–9 (07:00–09:59), Monday to Thursday — Europe/Vienna
+      schedule: ["* 7-9 * * 1-4"],
     },
     {
       description: "bind9: automerge non major versions",
@@ -59,8 +59,8 @@
       matchUpdateTypes: ["minor", "patch", "digest"],
       automerge: true,
       automergeType: "pr",
-      // only automerge inside the same weeknight window
-      automergeSchedule: ["* 0-5 * * 1-4"],
+      // only automerge inside the same morning window
+      automergeSchedule: ["* 7-9 * * 1-4"],
     },
     {
       description: "bind9: major versions require a reviewed PR",
