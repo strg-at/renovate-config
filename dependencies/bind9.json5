@@ -10,8 +10,6 @@
       allowedVersions: "/^\\d+\\.\\d*[02468](?:\\.\\d+)?$/",
       separateMajorMinor: true,
       separateMinorPatch: true,
-      // limits PR creation for all bind9 update types to the morning window
-      schedule: ["* 7-9 * * 1-4"],
     },
     {
       // patch + digest on the current stable branch -> automatic, in the morning window
@@ -35,19 +33,16 @@
       automerge: false,
     },
     {
-      // These images ship together on the bind9 pod, so limit all
-      // their update activity to the morning window. separateMajorMinor is false
+      // These images ship together on the bind9 pod. separateMajorMinor is false
       // org-wide in base.json5 — re-enable it here so major can be held back
       // while minor/patch flow through.
-      description: "bind9: schedule updates to the morning window + split major",
+      description: "bind9: split major",
       matchDatasources: ["docker"],
       matchDepNames: [
         "ghcr.io/strg-at/containers/openvpn",
         "prometheuscommunity/bind-exporter",
       ],
       separateMajorMinor: true,
-      // hours 7–9 (07:00–09:59), Monday to Thursday — Europe/Vienna
-      schedule: ["* 7-9 * * 1-4"],
     },
     {
       description: "bind9: automerge non major versions",
@@ -59,7 +54,7 @@
       matchUpdateTypes: ["minor", "patch", "digest"],
       automerge: true,
       automergeType: "pr",
-      // only automerge inside the same morning window
+      // only automerge in the morning window (07:00–09:59, Monday to Thursday)
       automergeSchedule: ["* 7-9 * * 1-4"],
     },
     {
