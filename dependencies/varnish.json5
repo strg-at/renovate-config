@@ -16,8 +16,8 @@
       ],
       automerge: true,
       automergeType: "pr",
-      // automerges anytime between midnight and 5AM from Monday to Thursday
-      automergeSchedule: ["* 0-5 * * 1-4"],
+      // automerge from 07:00 to 09:59, Monday to Thursday (Europe/Vienna)
+      automergeSchedule: ["* 7-9 * * 1-4"],
     },
     {
       description: "prevention: automerge varnish production",
