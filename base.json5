@@ -3,25 +3,16 @@
   description: "strg base config",
   extends: [
     // https://docs.renovatebot.com/presets-config/
-    // TODO: enable when "test" environments are offboarded
-    // "config:best-practices",
-    // "mergeConfidence:all-badges",
-    // "security:openssf-scorecard",
-    // TODO: switch to best-practices when "test" environments are offboarded and remove below
-    "docker:pinDigests",
+    "config:best-practices",
+    "mergeConfidence:all-badges",
+    "security:openssf-scorecard",
+
+    // https://docs.renovatebot.com/presets-group/
     "group:googleapis",
     "group:linters",
-    "group:monorepos",
     "group:postcss",
-    "group:recommended",
     "group:test",
     "group:vite",
-    "helpers:pinGitHubActionDigests",
-    "mergeConfidence:all-badges",
-    "replacements:all",
-    "workarounds:all",
-    ":semanticPrefixFixDepsChoreOthers",
-    // remove until here
 
     // https://docs.renovatebot.com/presets-default/
     ":automergeRequireAllStatusChecks", // Require all status checks to pass before any automerging.
