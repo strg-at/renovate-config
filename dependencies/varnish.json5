@@ -21,7 +21,7 @@
     {
       description: "prevention: automerge varnish production",
       matchDepNames: ["varnish"],
-      matchFileNames: ["**/live/**", "**/production/**", "**/strg-production"],
+      matchFileNames: ["**/production/**", "**/strg-production"],
       automerge: false,
     },
   ],

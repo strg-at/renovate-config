@@ -31,14 +31,6 @@
     },
     {
       matchManagers: ["flux", "helm-values", "regex"],
-      matchFileNames: ["**/live/**"],
-      additionalBranchPrefix: "live-",
-      commitMessageSuffix: "live",
-      addLabels: ["env/production"],
-      automerge: false,
-    },
-    {
-      matchManagers: ["flux", "helm-values", "regex"],
       matchFileNames: ["**/production/**"],
       additionalBranchPrefix: "production-",
       commitMessageSuffix: "production",
