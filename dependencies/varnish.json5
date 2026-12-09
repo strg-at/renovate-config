@@ -10,8 +10,6 @@
         "**/devenv/**",
         "**/integration/**",
         "**/strg-integration/**",
-        "**/production/**",
-        "**/strg-production/**",
       ],
       automerge: true,
       automergeType: "pr",
