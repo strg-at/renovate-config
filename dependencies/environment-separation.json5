@@ -31,13 +31,6 @@
     },
     {
       matchManagers: ["flux", "helm-values", "regex"],
-      matchFileNames: ["**/test/**"],
-      additionalBranchPrefix: "test-",
-      commitMessageSuffix: "test",
-      addLabels: ["env/staging"],
-    },
-    {
-      matchManagers: ["flux", "helm-values", "regex"],
       matchFileNames: ["**/live/**"],
       additionalBranchPrefix: "live-",
       commitMessageSuffix: "live",
