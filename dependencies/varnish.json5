@@ -6,11 +6,6 @@
       description: "automerge: varnish patches",
       matchDepNames: ["varnish"],
       matchUpdateTypes: ["patch", "digest"],
-      matchFileNames: [
-        "**/devenv/**",
-        "**/integration/**",
-        "**/strg-integration/**",
-      ],
       automerge: true,
       automergeType: "pr",
       // automerge from 07:00 to 09:59, Monday to Thursday (Europe/Vienna)
