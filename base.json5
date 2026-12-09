@@ -7,6 +7,13 @@
     "mergeConfidence:all-badges",
     "security:openssf-scorecard",
 
+    // https://docs.renovatebot.com/presets-group/
+    "group:googleapis",
+    "group:linters",
+    "group:postcss",
+    "group:test",
+    "group:vite",
+
     // https://docs.renovatebot.com/presets-default/
     ":automergeRequireAllStatusChecks", // Require all status checks to pass before any automerging.
     ":disableRateLimiting", // Remove hourly and concurrent rate limits.
