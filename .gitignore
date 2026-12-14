@@ -24,8 +24,6 @@
 !github-actions/**
 !helm-values/
 !helm-values/**
-!jenkins-plugins/
-!jenkins-plugins/**
 !kubernetes/
 !kubernetes/**
 !kustomize/
