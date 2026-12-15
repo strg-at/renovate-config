@@ -35,10 +35,6 @@
       addLabels: ["renovate/helm"],
     },
     {
-      matchDatasources: ["jenkins-plugins"],
-      addLabels: ["renovate/jenkins-plugins"],
-    },
-    {
       matchDatasources: ["kubernetes-api"],
       addLabels: ["renovate/kubernetes-api"],
     },

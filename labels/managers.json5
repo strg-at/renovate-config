@@ -35,10 +35,6 @@
       addLabels: ["renovate/homebrew"],
     },
     {
-      matchManagers: ["jenkins"],
-      addLabels: ["renovate/jenkins"],
-    },
-    {
       matchManagers: ["kubernetes"],
       addLabels: ["renovate/kubernetes"],
     },
