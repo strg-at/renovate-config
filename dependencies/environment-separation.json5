@@ -10,7 +10,7 @@
     },
     {
       matchManagers: ["flux", "helm-values", "regex"],
-      matchFileNames: ["**/integration/**", "**/opensearch-integration/**"],
+      matchFileNames: ["**/integration/**"],
       additionalBranchPrefix: "integration-",
       commitMessageSuffix: "integration",
       addLabels: ["env/integration"],
@@ -31,7 +31,7 @@
     },
     {
       matchManagers: ["flux", "helm-values", "regex"],
-      matchFileNames: ["**/production/**", "**/opensearch-production/**"],
+      matchFileNames: ["**/production/**"],
       additionalBranchPrefix: "production-",
       commitMessageSuffix: "production",
       addLabels: ["env/production"],

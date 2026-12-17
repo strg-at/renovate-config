@@ -30,6 +30,23 @@
       automerge: false,
     },
     {
+      description: "opensearch: integration environment",
+      matchManagers: ["flux", "helm-values", "regex"],
+      matchFileNames: ["**/opensearch-integration/**"],
+      additionalBranchPrefix: "integration-",
+      commitMessageSuffix: "integration",
+      addLabels: ["env/integration"],
+    },
+    {
+      description: "opensearch: production environment",
+      matchManagers: ["flux", "helm-values", "regex"],
+      matchFileNames: ["**/opensearch-production/**"],
+      additionalBranchPrefix: "production-",
+      commitMessageSuffix: "production",
+      addLabels: ["env/production"],
+      automerge: false,
+    },
+    {
       description: "opensearch-snapshots-alerting: enable automerge",
       matchDatasources: ["docker"],
       matchDepNames: [
